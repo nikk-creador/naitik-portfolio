@@ -1,9 +1,10 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
-import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import ScrollReveal from "./components/common/ScrollReveal";
 import Home from "./components/sections/Home";
 import { CONTACT } from "./data/Home";
+import { glideToSection } from "./scrollNavigation";
 
 const BlogDetail = lazy(() => import("./components/sections/Blog").then(module => ({ default: module.BlogDetail })));
 const ProjectDetail = lazy(() => import("./components/sections/ProjectDetail"));
@@ -21,12 +22,17 @@ const homeTitle = "Naitik Bhavsar | Full-Stack Software Engineer";
 
 function RouteArrival() {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const previousPath = useRef<string>();
 
   useLayoutEffect(() => {
     const main = document.getElementById("main");
     const heading = main?.querySelector("h1");
     const samePage = previousPath.current === location.pathname;
+    const smooth = samePage
+      && navigationType !== "POP"
+      && location.hash !== "#main"
+      && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const changedPage = previousPath.current !== undefined && !samePage;
     previousPath.current = location.pathname;
     document.title = location.pathname === "/" || !heading
@@ -44,15 +50,17 @@ function RouteArrival() {
         focusTarget.focus({ preventScroll: true });
       };
 
+      if (smooth) return glideToSection(target, focusSection);
 
       target.scrollIntoView({ behavior: "instant" });
       focusSection();
       return;
     }
 
+    if (smooth) return glideToSection(null);
     if (changedPage) main?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [location]);
+  }, [location, navigationType]);
 
   return null;
 }

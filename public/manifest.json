@@ -1,11 +1,11 @@
 {
   "name": "Naitik Bhavsar - Portfolio",
   "short_name": "Naitik Portfolio",
-  "description": "Portfolio of Naitik Bhavsar, a passionate full-stack developer",
+  "description": "Portfolio of Naitik Bhavsar, full-stack software engineer",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#667eea",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "orientation": "portrait-primary",
   "icons": [
     {

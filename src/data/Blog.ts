@@ -1,6 +1,6 @@
 import type { BlogPost } from "../types/Content";
 
-export const BLOG_POSTS: BlogPost[] = [
+export const TECHNICAL_POSTS: BlogPost[] = [
   {
     title: "State management made simple with Zustand",
     slug: "react-native-state-management-zustand",
@@ -13,8 +13,6 @@ export const BLOG_POSTS: BlogPost[] = [
       "Ship: persist critical slices (auth/session), leave volatile UI state in components.",
     ],
     tags: ["React Native", "Zustand", "State"],
-    gradient: "linear-gradient(135deg, #f0f7ff, #e8f4ff)",
-    image: "/placeholders/blog-1.svg",
     snippets: [
       {
         title: "Zustand store with slices + persist",
@@ -67,8 +65,6 @@ export const useStore = create<UserSlice & ThemeSlice>()(
       "Checklist: deps array linting on, stable callbacks for children that memoize.",
     ],
     tags: ["React", "Hooks", "Patterns"],
-    gradient: "linear-gradient(135deg, #e8fff7, #f6fffc)",
-    image: "/placeholders/blog-2.svg",
     snippets: [
       {
         title: "Composable fetch hook with suspense-friendly shape",
@@ -110,8 +106,6 @@ const { data, loading } = useResource('posts', () =>
       "Ship: keep Flipper enabled in dev builds and strip plugins from release builds.",
     ],
     tags: ["React Native", "Flipper", "Debugging"],
-    gradient: "linear-gradient(135deg, #fff4e5, #fffaf2)",
-    image: "/placeholders/blog-3.svg",
     snippets: [
       {
         title: "Enable Flipper + Hermes in React Native",
@@ -143,8 +137,6 @@ LogBox.ignoreLogs(['Flipper']);`,
       "Release: add CI checks that build both platforms and run TS to catch contract drift.",
     ],
     tags: ["React Native", "TypeScript", "Fabric"],
-    gradient: "linear-gradient(135deg, #f7f0ff, #fbf7ff)",
-    image: "/placeholders/blog-4.svg",
     snippets: [
       {
         title: "Typed TurboModule definition",
@@ -161,3 +153,7 @@ const sum = NativeMath.add(2, 3);`,
   },
 ];
 
+
+export const FIELD_NOTES: BlogPost[] = [];
+
+export const BLOG_POSTS: BlogPost[] = [...FIELD_NOTES, ...TECHNICAL_POSTS];

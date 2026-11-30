@@ -1,83 +1,94 @@
-import type {
-  FeaturedWork,
-  NavSection,
-  ServiceItem,
-  RoleItem,
-} from "../types/Content";
+export const CONTACT = {
+  email: "mailto:dev.naitik17@gmail.com",
+  github: "https://github.com/nikk-creador",
+  linkedin: "https://linkedin.com/in/naitik-bhavsar-b385051b0",
+};
 
-export const NAV_SECTIONS: NavSection[] = [
-  { id: "hero", label: "Home" },
-  { id: "works", label: "Work" },
-  { id: "services", label: "Services" },
-  { id: "about", label: "About" },
-  { id: "blog", label: "Blog" },
-];
+type Photo = { src: string; alt: string; width: number; height: number };
 
-export const FEATURED_WORK: FeaturedWork[] = [
+type Project = {
+  category: string;
+  title: string;
+  slug: string;
+  art: string;
+  story?: string;
+  desc: string;
+  tags: string[];
+  coverPhoto?: Photo;
+  photos?: Photo[];
+  reel?: { href: string; cover: Photo };
+  links?: { label: string; href: string }[];
+  details?: {
+    sections: { title: string; text: string }[];
+    workflowTitle: string;
+    workflow: { label: string; text: string }[];
+  };
+};
+
+export const FEATURED_WORK: Project[] = [
   {
-    date: "01 / 2025",
-    title: "Platter Management App",
-    desc: "Composable POS and reservations suite that keeps front-of-house moving with clear flows and bulletproof payments across web and mobile.",
-    tags: ["React Native", "React", "Stripe - Tap to Pay"],
-    gradient: "linear-gradient(135deg, #f0f7ff, #e8f3ff)",
+    category: "Hospitality · Mobile payments",
+    title: "Platter Management Platform",
+    slug: "platter",
+    art: "floor",
+    desc: "Built adaptive layouts for iPad and phones, a custom floor plan for table management, and split-bill logic for complex payments. Integrated Stripe Terminal and Tap to Pay.",
+    tags: ["React Native", "Stripe Terminal", "Tailwind CSS"],
   },
   {
-    date: "02 / 2025",
+    category: "Enterprise · Conversational AI",
     title: "BuddyBot",
-    desc: "Designed and shipped fast, reliable UI layers on top of NetSuite for data-heavy operations and dashboards across desktop and tablet.",
-    tags: ["React", "Dashboard", "AI Chatbot"],
-    gradient: "linear-gradient(135deg, #fff7ec, #fff1da)",
+    slug: "buddybot",
+    art: "dialogue",
+    desc: "Built a chat interface for querying NetSuite ERP in plain language, with a reported 40% reduction in manual search time.",
+    tags: ["React", "OpenAI API", "NetSuite API"],
   },
   {
-    date: "03 / 2023",
+    category: "Research · Computer vision",
     title: "Plant Disease Prediction",
-    desc: "Lightweight CNN tool that gives growers instant visual cues on crop health and next steps.",
-    tags: ["Deep Learning", "CNN", "Research Project"],
-    gradient: "linear-gradient(135deg, #f4f2ff, #ffffff)",
+    slug: "plant-disease",
+    art: "vision",
+    story: "This research project applies a convolutional neural network to images for plant disease classification.",
+    desc: "Built an image classification tool using a convolutional neural network to identify signs of plant disease.",
+    tags: ["Deep learning", "CNN"],
   },
 ];
 
-export const SERVICE_ITEMS: ServiceItem[] = [
+export const ROLE_ITEMS = [
   {
-    title: "Product UI Engineering",
-    description:
-      "Design-aligned interfaces with solid component systems, rapid iteration, and performance guardrails.",
+    title: "Associate Analyst · SAP Technical",
+    company: "CloudLabs",
+    timeline: "Jan 2026 – Jul 2026",
+    summary: "Built SAP ABAP programs, optimized SQL queries using the Data Dictionary, and helped translate business requirements into specifications for SAP BTP deployments.",
   },
   {
-    title: "Web + Mobile Delivery",
-    description:
-      "React + React Native apps with precise motion, offline-ready flows, and steady release cadence across iOS, Android, and desktop.",
-  },
-  {
-    title: "Design Systems",
-    description:
-      "Tokens, typography, and reusable patterns that make teams faster and keep UX consistent.",
-  },
-];
-
-export const ROLE_ITEMS: RoleItem[] = [
-  {
-    status: "Current",
-    title: "Associate Analyst",
-    company: "Cloudlabs",
-    timeline: "Jan 2026 - Present",
-  },
-  {
-    status: "Previous",
     title: "Mobile App Developer",
     company: "Platter Management",
-    timeline: "Aug 2025 - Sept 2025",
+    timeline: "Aug 2025 – Sep 2025",
+    summary: "Shipped adaptive layouts and dark mode, implemented real-time kitchen order printing via webhooks, and managed the Google Play release.",
   },
   {
-    status: "Previous",
     title: "Product Developer",
     company: "ERP Buddies",
-    timeline: "Jan 2024 - June 2025",
+    timeline: "Jan 2023 – Jul 2024",
+    summary: "Built invoicing and order management features, integrated payment hardware, and handled iOS App Store deployment. Developed the frontend for BuddyBot.",
   },
   {
-    status: "Previous",
-    title: "React Js Intern",
-    company: "Tagline Infotech",
-    timeline: "June 2023 - Nov 2023",
+    title: "React.js Intern",
+    company: "Tagline Infotech LLP",
+    timeline: "Jun 2023 – Nov 2023",
+    summary: "Developed reusable React components and integrated REST APIs with Redux for dashboard state.",
+  },
+];
+
+export const EDUCATION = [
+  {
+    school: "Lakehead University",
+    degree: "MSc in Computer Science",
+    timeline: "Sep 2026 – Expected May 2028",
+  },
+  {
+    school: "Parul University",
+    degree: "BTech in Computer Science and Engineering",
+    timeline: "Jul 2019 – May 2023",
   },
 ];

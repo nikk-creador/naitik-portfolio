@@ -1,58 +1,141 @@
-﻿import React from "react";
-import { Layout } from "antd";
-import { AnimatePresence } from "framer-motion";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import styled from "styled-components";
-import { NAV_SECTIONS } from "./data/Home";
-import Navbar from "./components/layout/Navbar";
-import Footer from "./components/layout/Footer";
-import FloatingIconBackdrop from "./components/layout/FloatingIconBackdrop";
+import { lazy, Suspense, useLayoutEffect, useRef } from "react";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import ScrollReveal from "./components/common/ScrollReveal";
 import Home from "./components/sections/Home";
-const BlogDetail = React.lazy(() =>
-  import("./components/sections/Blog").then((module) => ({
-    default: module.BlogDetail,
-  })),
-);
+import { CONTACT } from "./data/Home";
 
-const { Content } = Layout;
+const BlogDetail = lazy(() => import("./components/sections/Blog").then(module => ({ default: module.BlogDetail })));
+const ProjectDetail = lazy(() => import("./components/sections/ProjectDetail"));
 
-const StyledLayout = styled(Layout)`
-  min-height: 100vh;
-  width: 100%;
-  background: transparent;
-  position: relative;
-`;
+const navigation = [
+  { label: "Work", to: "/#works" },
+  { label: "About", to: "/#about" },
+  { label: "Experience", to: "/#experience" },
+  { label: "Toolkit", to: "/#services" },
+  { label: "Writing", to: "/#blog" },
+  { label: "Contact", to: "/#contact" },
+];
 
-const StyledContent = styled(Content)`
-  flex: 1;
-  background: transparent;
-  padding-top: 0;
-  position: relative;
-  z-index: 1;
-`;
+const homeTitle = "Naitik Bhavsar | Full-Stack Software Engineer";
 
-const App: React.FC = () => {
+function RouteArrival() {
+  const location = useLocation();
+  const previousPath = useRef<string>();
+
+  useLayoutEffect(() => {
+    const main = document.getElementById("main");
+    const heading = main?.querySelector("h1");
+    const samePage = previousPath.current === location.pathname;
+    const changedPage = previousPath.current !== undefined && !samePage;
+    previousPath.current = location.pathname;
+    document.title = location.pathname === "/" || !heading
+      ? homeTitle
+      : `${heading.textContent} | Naitik Bhavsar`;
+
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target) return;
+
+      const labelId = target.getAttribute("aria-labelledby");
+      const focusTarget = (labelId && document.getElementById(labelId)) || target;
+      const focusSection = () => {
+        focusTarget.tabIndex = -1;
+        focusTarget.focus({ preventScroll: true });
+      };
+
+
+      target.scrollIntoView({ behavior: "instant" });
+      focusSection();
+      return;
+    }
+
+    if (changedPage) main?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  return null;
+}
+
+function Header() {
+  const menu = useRef<HTMLDialogElement>(null);
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    const desktop = window.matchMedia("(min-width: 861px)");
+    const closeWhenDesktop = () => {
+      if (desktop.matches && menu.current?.open) menu.current.close();
+    };
+    desktop.addEventListener("change", closeWhenDesktop);
+    return () => desktop.removeEventListener("change", closeWhenDesktop);
+  }, []);
   return (
-    <BrowserRouter
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-    >
-      <StyledLayout>
-        <FloatingIconBackdrop />
-        <Navbar sections={NAV_SECTIONS} />
-        <StyledContent>
-          <React.Suspense fallback={null}>
-            <AnimatePresence mode="wait">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/blog/:slug" element={<BlogDetail />} />
-              </Routes>
-            </AnimatePresence>
-          </React.Suspense>
-        </StyledContent>
-        <Footer />
-      </StyledLayout>
+    <header className={location.pathname === "/" ? "masthead-home" : undefined}>
+      <div className="masthead frame">
+        <Link className="wordmark" to="/" aria-label="NB, Naitik Bhavsar home">NB<span>.</span></Link>
+        <button className="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="portfolio-menu" onClick={() => menu.current?.showModal()}>Menu</button>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navigation.map(item => <Link key={item.to} to={item.to} aria-current={`/${location.hash}` === item.to && location.pathname === "/" ? "location" : undefined}>{item.label}</Link>)}
+        </nav>
+        <dialog id="portfolio-menu" className="menu-dialog" ref={menu} aria-label="Portfolio menu">
+          <form method="dialog"><button className="menu-toggle" type="submit">Close</button></form>
+          <nav aria-label="Mobile navigation">
+            {navigation.map(item => <Link key={item.to} to={item.to} onClick={() => menu.current?.close()}>{item.label}</Link>)}
+          </nav>
+        </dialog>
+      </div>
+    </header>
+  );
+}
+
+function ActiveScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  return <motion.div className="scroll-progress" aria-hidden="true" style={{ scaleX: scrollYProgress }} />;
+}
+
+function App() {
+  const reducedMotion = useReducedMotion();
+  const location = useLocation();
+  return (
+    <>
+      <Link className="skip-link" to={{ pathname: location.pathname, hash: "#main" }}>Skip to content</Link>
+      {!reducedMotion && <ActiveScrollProgress />}
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<p className="frame section" role="status">Loading…</p>}>
+          <RouteArrival />
+          <div key={location.pathname} className="route-content">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/work/:slug" element={<ProjectDetail />} />
+              <Route path="/blog/:slug" element={<BlogDetail />} />
+              <Route path="*" element={<section className="frame section"><h1>Page not found</h1><Link to="/">Back to portfolio</Link></section>} />
+            </Routes>
+          </div>
+        </Suspense>
+      </main>
+
+      <footer id="contact" className="contact" aria-labelledby="contact-title">
+        <div className="frame contact-inner">
+          <ScrollReveal range={[.02, .22]}>
+            <p className="label">Contact</p>
+            <h2 id="contact-title">Let’s talk.</h2>
+            <a className="contact-email" href={CONTACT.email}>{CONTACT.email.slice(7)}</a>
+          </ScrollReveal>
+          <ScrollReveal className="contact-links" range={[.02, .2]}>
+            <a href={CONTACT.github}>GitHub</a>
+            <a href={CONTACT.linkedin}>LinkedIn</a>
+          </ScrollReveal>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export default function Portfolio() {
+  return (
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <App />
     </BrowserRouter>
   );
-};
-
-export default App;
+}

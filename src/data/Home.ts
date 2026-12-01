@@ -6,15 +6,22 @@ export const CONTACT = {
 
 const buddyBotReel = "https://www.instagram.com/reel/DBJyDufSPDK/";
 
+export const PLATTER_CHECKOUT_PHOTO = {
+  src: "/projects/platter/app-store-checkout.jpg",
+  alt: "Platter’s App Store screenshot showing the iPad invoice and split-bill checkout controls",
+  width: 900,
+  height: 675,
+};
+
 export const FEATURED_WORK = [
   {
     category: "Hospitality · Mobile payments",
     title: "Platter Management Platform",
     slug: "platter",
     art: "floor",
-    desc: "Built adaptive layouts for iPad and phones, a custom floor plan for table management, and split-bill logic for complex payments. Integrated Stripe Terminal and Tap to Pay.",
+    desc: "Built a restaurant POS workflow that takes staff from the floor plan to checkout on iPad and phones. Staff can split a check by seat, divide shared items evenly, and collect each guest’s payment through Stripe Terminal or Tap to Pay.",
     tags: ["React Native", "Stripe Terminal", "Tailwind CSS"],
-    coverPhoto: { src: "/projects/platter/app-store-checkout.jpg", alt: "Platter’s App Store screenshot showing the iPad invoice and split-bill checkout controls", width: 900, height: 675 },
+    coverPhoto: PLATTER_CHECKOUT_PHOTO,
     details: {
       sections: [
         {
@@ -23,7 +30,11 @@ export const FEATURED_WORK = [
         },
         {
           title: "My contribution",
-          text: "I built the custom floor-plan layout and reusable React Native styling patterns for iPad and phones. I also implemented split-bill calculations, integrated Stripe Terminal and Tap to Pay, and refactored older interface components to reduce input lag. My work included system-wide dark mode, webhook-triggered kitchen ticket printing, SendGrid email notifications, the Google Play release, and code reviews for reusable UI patterns.",
+          text: "I designed and implemented the split-bill logic for checkout. I also built the custom floor plan and reusable React Native layouts for iPad and phones, integrated Stripe Terminal and Tap to Pay, and refactored older interface components to reduce input lag. My work included system-wide dark mode, webhook-triggered kitchen ticket printing, SendGrid email notifications, the Google Play release, and code reviews for reusable UI patterns.",
+        },
+        {
+          title: "How I handled shared items",
+          text: "A table can order individual meals and share an appetizer on the same check. I designed the logic to keep seat-assigned items on each guest’s bill and divide shared items evenly across the seats. A server can review each guest’s total and take separate payments without calculating shares by hand.",
         },
         {
           title: "Payments in the shipped product",
@@ -44,7 +55,6 @@ export const FEATURED_WORK = [
     links: [
       { label: "Visit Platter’s website", href: "https://plattermanagement.com/" },
       { label: "View Platter Restaurant POS on the App Store", href: "https://apps.apple.com/ca/app/platter-restaurant-pos/id6504882924" },
-      { label: "Read Platter’s split-by-seat guide", href: "https://plattermanagement.com/help/article/14668325" },
     ],
   },
   {
@@ -52,7 +62,7 @@ export const FEATURED_WORK = [
     title: "BuddyBot",
     slug: "buddybot",
     art: "dialogue",
-    desc: "Built a chat interface for querying NetSuite ERP in plain language, with a reported 40% reduction in manual search time.",
+    desc: "Built the chat interface that lets users ask for NetSuite data in plain language and see results in the conversation. The workflow cut manual search time by a reported 40%.",
     tags: ["React", "OpenAI API", "NetSuite API"],
     coverPhoto: { src: "/projects/buddybot/product-overview.jpg", alt: "BuddyBot product overview with a preview of its NetSuite database agent", width: 1280, height: 720 },
     details: {
@@ -94,8 +104,7 @@ export const FEATURED_WORK = [
     title: "Plant Disease Prediction",
     slug: "plant-disease",
     art: "vision",
-    story: "This research project applies a convolutional neural network to images for plant disease classification.",
-    desc: "Built an image classification tool using a convolutional neural network to identify signs of plant disease.",
+    desc: "Built a computer vision prototype to explore whether a convolutional neural network could classify plant disease from visible symptoms in photos.",
     tags: ["Deep learning", "CNN"],
   },
 ];

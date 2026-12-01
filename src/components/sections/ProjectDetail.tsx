@@ -32,7 +32,6 @@ export default function ProjectDetail() {
         <ScrollReveal><h2>{project.details ? "Overview" : "What I built"}</h2></ScrollReveal>
         <ScrollReveal range={[.13, .48]}>
           <p>{project.desc}</p>
-          {!project.details && <p>{project.story}</p>}
           <ul className="tags" aria-label="Technologies">
             {project.tags.map(tag => <li key={tag}>{tag}</li>)}
           </ul>

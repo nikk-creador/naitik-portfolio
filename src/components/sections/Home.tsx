@@ -1,4 +1,4 @@
-import { useScroll } from "framer-motion";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { EDUCATION, ROLE_ITEMS } from "../../data/Home";
@@ -8,7 +8,11 @@ import HeroWork from "./HeroWork";
 import Toolkit from "./Toolkit";
 import WritingIndex from "./WritingIndex";
 
+const MotionLink = motion(Link);
+
 function Home() {
+  const reducedMotion = useReducedMotion();
+  const buttonMotion = reducedMotion ? {} : { whileHover: { y: -3 }, whileTap: { y: 0, scale: .97 } };
   const about = useRef<HTMLElement>(null);
   const { scrollYProgress: aboutProgress } = useScroll({ target: about, offset: ["start end", "end start"] });
 
@@ -17,13 +21,18 @@ function Home() {
       <section id="hero" className="hero" aria-labelledby="hero-title">
         <div className="frame hero-grid">
           <div className="hero-identity">
-            <h1 id="hero-title">Naitik</h1>
+            <h1 id="hero-title" aria-label="Naitik">
+              {Array.from("Naitik", (letter, index) => (
+                <span key={index} aria-hidden="true" style={{ animationDelay: `${index * 45}ms` }}>{letter}</span>
+              ))}
+            </h1>
             <p className="hero-role">Full-stack software engineer</p>
             <div className="hero-caption">
               <p>I build web and mobile products that connect the interface to the systems behind payments, orders, and ERP data.</p>
-              <p className="hero-availability">Open to software engineering co-ops</p>
+              <p className="hero-availability">Open to co-ops in software engineering and related technical fields</p>
               <div className="hero-actions">
-                <Link className="action" to="/#works">Explore my work</Link>
+                <MotionLink className="action" to="/#works" {...buttonMotion}>Explore my work</MotionLink>
+                <motion.a className="action action-secondary" href={`${import.meta.env.BASE_URL}Naitik_Bhavsar_Resume.pdf`} {...buttonMotion}>View résumé</motion.a>
                 <Link className="hero-contact" to="/#contact">Get in touch</Link>
               </div>
             </div>
@@ -37,8 +46,15 @@ function Home() {
       <section ref={about} id="about" className="section about" aria-labelledby="about-title">
         <div className="frame about-stage">
           <h2 className="label" id="about-title">About me</h2>
-          <ScrollReveal progress={aboutProgress} range={[.12, .47]}><p className="about-statement">I work across the stack, from the screens people use to the business logic and data that make them work.</p></ScrollReveal>
-          <ScrollReveal progress={aboutProgress} range={[.28, .6]}><p className="about-note">My experience includes React and React Native, payment and ERP integrations, and SAP ABAP and SQL. I’m pursuing an MSc in Computer Science at Lakehead University and seeking software engineering co-op opportunities.</p></ScrollReveal>
+          <ScrollReveal progress={aboutProgress} range={[.12, .47]}>
+            <p className="about-statement">I like working on features where the details matter.</p>
+          </ScrollReveal>
+          <ScrollReveal progress={aboutProgress} range={[.28, .6]}>
+            <div className="about-note">
+              <p>What I enjoy about full-stack development is following a feature all the way through. I think about what someone is trying to do, what rules the software needs to follow, and what happens when something goes wrong.</p>
+              <p>I’m pursuing an MSc in Computer Science at Lakehead University and exploring co-ops in software development, systems integration, and enterprise applications. I’d like to take ownership of a piece of work and learn how the team designs, reviews, and delivers it.</p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
